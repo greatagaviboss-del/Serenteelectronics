@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Serente Electronics</title>
+</head>
+<body>
+<h1>Serente Electronics</h1>
+<input id="search" placeholder="Enter part number"/>
+<div id="results"></div>
+<script>
+async function doSearch(){
+  const q=document.getElementById('search').value;
+  const r=await fetch('/api/products?q='+encodeURIComponent(q));
+  const d=await r.json();
+  document.getElementById('results').innerHTML=d.map(p=>`
+    <div>
+      <a href="product.html?id=${p.id}">${p.name}</a> - ${p.part_number}
+    </div>`).join('');
+}
+document.getElementById('search').oninput=()=>doSearch();
+</script>
+</body>
+</html>
